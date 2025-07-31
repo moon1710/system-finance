@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { CompactTable } from '@table-library/react-table-library/compact'
-import { useTheme } from '@table-library/react-table-library/theme'
-import { getTheme } from '@table-library/react-table-library/baseline'
+
+
 import { motion } from 'framer-motion'
 import {
     CreditCard,
@@ -324,23 +323,7 @@ export default function CuentasDashboardResponsive() {
             && (filterType === 'all' || c.tipoCuenta === filterType);
     });
 
-    const data = { nodes: cuentasFiltradas };
-    const theme = useTheme([getTheme(), {
-        Table: `--data-table-library_grid-template-columns: 40px 1fr 1fr 100px 120px 120px; font-size: 13px; border-radius: 8px;`,
-        Header: `position: sticky; top: 0; background-color: #2b333c; color: #f7f7f7; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; z-index: 10;`,
-        BaseRow: `&:hover { background-color: #f5f5f5; }`,
-        BaseCell: `padding: 12px; vertical-align: middle; border-bottom: 1px solid #e0e0e0;`,
-        Body: `background-color: #ffffff;`
-    }]);
 
-    const COLUMNS = [
-        { label: '', renderCell: (i: CuentaBancaria) => i.esPredeterminada ? <Star className="w-4 h-4 text-yellow-500 fill-current" /> : null },
-        { label: 'Cuenta', renderCell: (i: CuentaBancaria) => <div className="flex items-center space-x-2"><div className="p-1.5 rounded bg-blue-100 text-blue-600">{getIconForType(i.tipoCuenta)}</div><div><div className="font-medium text-gray-800 text-sm">{formatInfo(i)}</div><div className="text-xs text-gray-500 capitalize">{i.tipoCuenta} {i.pais ? `(${i.pais})` : ''}</div></div></div> },
-        { label: 'Titular', renderCell: (i: CuentaBancaria) => <div><div className="font-medium text-gray-800 text-sm">{i.nombreTitular}</div><div className="text-xs text-gray-500">{new Date(i.createdAt).toLocaleDateString('es-MX')}</div></div> },
-        { label: 'Tipo', renderCell: (i: CuentaBancaria) => <span className="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-700">{i.tipoCuenta}</span> },
-        { label: 'Estado', renderCell: (i: CuentaBancaria) => <span className={`px-2 py-0.5 text-xs rounded-full ${i.esPredeterminada ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'}`}>{i.esPredeterminada ? 'Predeterminada' : 'Secundaria'}</span> },
-        { label: 'Acciones', renderCell: (i: CuentaBancaria) => <div className="flex space-x-1"><motion.button whileHover={{ scale: 1.1 }} onClick={() => handleOpenModalForEdit(i)}><Edit className="w-4 h-4 text-blue-500 hover:text-blue-700" /></motion.button>{!i.esPredeterminada && <motion.button whileHover={{ scale: 1.1 }} onClick={() => handleSetDefault(i.id)}><Star className="w-4 h-4 text-yellow-500 hover:text-yellow-600" /></motion.button>}<motion.button whileHover={{ scale: 1.1 }} onClick={() => handleDelete(i.id)}><Trash2 className="w-4 h-4 text-red-500 hover:text-red-700" /></motion.button></div> }
-    ];
 
     if (loading) return <div className="p-4 md:p-6 animate-pulse"><div className="h-8 bg-gray-200 rounded w-48 mb-6"></div><div className="h-64 bg-gray-200 rounded"></div></div>;
 

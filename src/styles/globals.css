@@ -1,5 +1,4 @@
-@tailwind base;
-@tailwind components;
+@import "tailwindcss/preflight";
 @tailwind utilities;
 
 /* Importa aquí tu CSS de sidebar */
@@ -170,6 +169,7 @@ body::-webkit-scrollbar-thumb {
 /* Fix para overflow que puede ocultar el botón */
 .sidebar {
   overflow: visible;
+  animation: slideInSidebar 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .sidebar-nav {
@@ -180,11 +180,6 @@ body::-webkit-scrollbar-thumb {
 /* =================================================================
    ANIMACIONES MEJORADAS Y MICRO-INTERACCIONES
    ================================================================= */
-
-/* Animación de entrada suave para el sidebar */
-.sidebar {
-  animation: slideInSidebar 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
 
 @keyframes slideInSidebar {
   from {
@@ -236,6 +231,7 @@ body::-webkit-scrollbar-thumb {
   position: relative;
   background: transparent;
   transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  overflow: hidden;
 }
 
 .nav-link::before {
@@ -259,15 +255,12 @@ body::-webkit-scrollbar-thumb {
 
 .nav-link:hover {
   transform: translateX(8px) translateY(-2px);
-  box-shadow: 
+  box-shadow:
     0 10px 25px rgba(59, 130, 246, 0.2),
     0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Efecto de onda en click */
-.nav-link {
-  overflow: hidden;
-}
 
 .nav-link::after {
   content: '';

@@ -3,7 +3,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 
 // Simula la configuración almacenada. En un entorno real, esto vendría de una DB.
-let currentConfig = {
+const currentConfig = {
   montoAlto: 50000,
   maxRetirosMes: 1,
   diasRevisionRapida: 7,

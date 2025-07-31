@@ -225,7 +225,7 @@ export default function AdminRetirosPage() {
             setEstadisticas(statsData)
 
         } catch (error) {
-            console.error(error)
+            console.error('Error en fetchSolicitudes:', error)
         } finally {
             setLoading(false)
         }
@@ -276,6 +276,7 @@ export default function AdminRetirosPage() {
                 alert(data.error || 'Error al aprobar el retiro.')
             }
         } catch (error) {
+            console.error('Error al aprobar el retiro:', error)
             alert('Error de red al intentar aprobar el retiro.')
         } finally {
             setSubmitLoading(false)

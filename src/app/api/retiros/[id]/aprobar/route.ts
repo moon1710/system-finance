@@ -4,7 +4,7 @@ import { sessionOptions, SessionData } from '@/lib/session';
 import { aprobarRetiro } from '@/lib/services/retiros';
 import { enviarActualizacionEstado } from '@/lib/email/emailService';
 import { prisma } from '@/lib/db';
-import { Decimal } from '@prisma/client/runtime/library';
+
 
 // ✅ CAMBIO: Promise en el interface
 interface RouteParams {

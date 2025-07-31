@@ -1,4 +1,5 @@
 // /src/lib/email/types.ts
+import type { CuentaBancaria } from '@prisma/client'
 
 /**
  * Estados posibles para las actualizaciones de retiro
@@ -35,9 +36,13 @@ export interface ConfirmacionRetiroData {
  * Datos para alerta de admin
  */
 export interface AlertaAdminData {
-  adminEmails: string[]
-  artistaNombre: string
-  monto: string | number
+  adminEmails: string[];
+  artistaNombre: string;
+  monto: string | number;
+  solicitudId: string;
+  cuenta: CuentaBancaria;
+  fecha: Date | string;
+  cantidadRetiros?: number;
 }
 
 /**

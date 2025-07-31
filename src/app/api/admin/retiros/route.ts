@@ -6,11 +6,8 @@ import { z } from 'zod'
 import { prisma } from '@/lib/db'
 import { getIronSession } from 'iron-session'
 import { sessionOptions, SessionData } from '@/lib/session'
-import { 
-  generarAlertasAutomaticas, 
-  obtenerSolicitudesConAlerta,
-  verificarMontoAlto,
-  contarRetirosDelMes 
+import {
+  generarAlertasAutomaticas
 } from '@/lib/services/alertas'
 import { debeNotificarAdmin, generarResumenAlertasEmail } from '@/lib/validations/alertas'
 
@@ -20,22 +17,7 @@ const crearRetiroSchema = z.object({
   notas: z.string().optional(),
 })
 
-// 🔧 FUNCIÓN HELPER: Select completo de cuenta bancaria
-const cuentaBancariaCompleta = {
-  select: {
-    id: true,
-    tipoCuenta: true,
-    nombreBanco: true,
-    clabe: true,
-    numeroRuta: true,
-    numeroCuenta: true,
-    swift: true,
-    emailPaypal: true,
-    nombreTitular: true,
-    esPredeterminada: true,
-    pais: true,
-  }
-}
+
 
 // GET - Listar retiros (diferente para admin y artista)
 export async function GET(request: NextRequest) {
@@ -110,7 +92,7 @@ export async function GET(request: NextRequest) {
             })
           }
 
-          alertas = alertas = alertasSimuladas as any
+          alertas = alertasSimuladas as any
 
         }
 
@@ -236,10 +218,6 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       )
     }
-    
-    // Pre-validaciones de alertas
-    const montoAlto = verificarMontoAlto(montoSolicitado)
-    const retirosDelMes = await contarRetirosDelMes(session.userId)
     
     // Crear el retiro
     const nuevoRetiro = await prisma.retiro.create({

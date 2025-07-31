@@ -284,5 +284,3 @@ export function formatearCodigoABA(codigo: string): string {
   return numeros.replace(/(\d{3})(\d{3})(\d{3})/, '$1-$2-$3');
 }
 
-// ✅ EXPORT DE TIPOS
-export type { DatosCuentaBancaria, ResultadoValidacion, DireccionCompleta };

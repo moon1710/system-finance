@@ -21,7 +21,7 @@ function processConditionals(template: string, data: Record<string, any>): strin
   // Regex para encontrar bloques condicionales
   const conditionalRegex = /\{\{#if\s+\(eq\s+(\w+)\s+"([^"]+)"\)\}\}([\s\S]*?)\{\{\/if\}\}/g;
   
-  result = result.replace(conditionalRegex, (match, variable, value, content) => {
+  result = result.replace(conditionalRegex, (_, variable, value, content) => {
     const variableValue = data[variable];
     return eq(variableValue, value) ? content : '';
   });
@@ -59,9 +59,9 @@ export function renderTemplate(templateName: string, data: Record<string, any>):
     
     try {
       source = readFileSync(templatePath, 'utf-8');
-    } catch (fileError) {
+    } catch (error) {
       // Si no se encuentra el archivo, usar template básico
-      console.warn(`⚠️ [TEMPLATE] No se encontró ${templatePath}, usando template básico`);
+      console.warn(`⚠️ [TEMPLATE] No se encontró ${templatePath}, usando template básico`, error);
       source = getBasicTemplate(templateName, data);
     }
 
@@ -86,14 +86,14 @@ export function renderTemplate(templateName: string, data: Record<string, any>):
 /**
  * Template básico cuando no se encuentra el archivo
  */
-function getBasicTemplate(templateName: string, data: Record<string, any>): string {
+function getBasicTemplate(templateName: string, _data: Record<string, any>): string {
   switch (templateName) {
     case 'retiro-solicitado':
       return `
         <html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #2563eb;">Solicitud de Retiro Recibida</h2>
           <p>Hola {{nombreArtista}},</p>
-          <p>Hemos recibido tu solicitud de retiro por <strong>${{monto}}</strong>.</p>
+          <p>Hemos recibido tu solicitud de retiro por <strong>{{monto}}</strong>.</p>
           <p>ID de solicitud: {{solicitudId}}</p>
           <p>Te notificaremos cuando sea procesada.</p>
           <hr>
@@ -106,7 +106,7 @@ function getBasicTemplate(templateName: string, data: Record<string, any>): stri
         <html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #16a34a;">Retiro Completado</h2>
           <p>Hola {{nombreArtista}},</p>
-          <p>Tu retiro por <strong>${{monto}}</strong> ha sido completado exitosamente.</p>
+          <p>Tu retiro por <strong>{{monto}}</strong> ha sido completado exitosamente.</p>
           <p>ID de solicitud: {{solicitudId}}</p>
           <p>Fecha: {{fechaCompletado}}</p>
           <hr>
@@ -119,7 +119,7 @@ function getBasicTemplate(templateName: string, data: Record<string, any>): stri
         <html><body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #dc2626;">Nueva Solicitud de Retiro</h2>
           <p>Hola {{nombreAdmin}},</p>
-          <p>Nueva solicitud de retiro de {{nombreArtista}} por <strong>${{monto}}</strong>.</p>
+          <p>Nueva solicitud de retiro de {{nombreArtista}} por <strong>{{monto}}</strong>.</p>
           <p>Criterio de alerta: {{criterioAlerta}}</p>
           <p><a href="{{urlPanelAdmin}}" style="background: #2563eb; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Ver en Panel</a></p>
           <hr>

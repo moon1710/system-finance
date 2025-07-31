@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
     Wallet, Plus, TrendingUp, Clock, CheckCircle2, XCircle, CreditCard, ArrowUpRight,

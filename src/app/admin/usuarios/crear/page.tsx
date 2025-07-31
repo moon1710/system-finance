@@ -7,6 +7,7 @@ import { CheckCircle2, User, Mail, Shield, ArrowLeft, Users } from 'lucide-react
 import Link from 'next/link'
 
 export default function CreateUserPage() {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const confetti = require('canvas-confetti')
     const [user, setUser] = useState(null)
     const [nombreCompleto, setNombreCompleto] = useState('')

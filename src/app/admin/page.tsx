@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
     Users, Clock, LogOut, TrendingUp, AlertTriangle, CheckCircle2, DollarSign,
-    UserPlus, Eye, BarChart3, Activity, Shield, Wallet, ArrowUpRight, Plus, RefreshCw,
-    Sparkles, ChevronRight, CreditCard, Settings
+    UserPlus, Eye, BarChart3, Activity, Shield, Wallet, ArrowUpRight, RefreshCw,
+    Sparkles, ChevronRight, Settings
 } from 'lucide-react'
 
 interface DashboardStats {

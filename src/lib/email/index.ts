@@ -61,11 +61,24 @@ export async function enviarConfirmacionRetiro(email: string, monto: string | nu
  * @deprecated Usar AlertaAdminService.enviar() en su lugar
  */
 export async function enviarAlertaAdmin(
-  adminEmails: string[], 
-  artistaNombre: string, 
-  monto: string | number
+  adminEmails: string[],
+  artistaNombre: string,
+  monto: string | number,
+  solicitudId: string,
+  cuenta: import("@prisma/client").CuentaBancaria,
+  fecha: Date | string,
+  cantidadRetiros?: number
 ): Promise<void> {
-  return AlertaAdminService.enviar({ adminEmails, artistaNombre, monto })
+  // For backward compatibility, allow 'cuenta' to be passed as any object
+  return AlertaAdminService.enviar({
+    adminEmails,
+    artistaNombre,
+    monto,
+    solicitudId,
+    cuenta,
+    fecha,
+    cantidadRetiros
+  })
 }
 
 /**

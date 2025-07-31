@@ -1,5 +1,6 @@
 // /src/lib/email/utils.ts
-import { sgMail, EMAIL_CONFIG } from './config'
+import sgMail from '@/lib/sendgrid'
+import { EMAIL_CONFIG } from './config'
 import type { BaseEmailData, EstadoRetiro } from './types'
 
 /**

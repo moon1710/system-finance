@@ -73,7 +73,7 @@ export default function ModalesAdmin({
             } else {
                 alert(data.error || 'Error al rechazar el retiro.')
             }
-        } catch (error) {
+        } catch {
             alert('Error de red al intentar rechazar el retiro.')
         } finally {
             setSubmitLoading(false)
@@ -111,7 +111,7 @@ export default function ModalesAdmin({
             } else {
                 alert(data.error || 'Error al subir el comprobante.')
             }
-        } catch (error) {
+        } catch {
             alert('Error de red al intentar subir el comprobante.')
         } finally {
             setSubmitLoading(false)

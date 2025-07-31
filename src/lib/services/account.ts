@@ -3,8 +3,7 @@ import { prisma } from "@/lib/db";
 import {
   validarCuentaNacional,
   validarCuentaInternacional,
-  validarCuentaPayPal,
-  type DatosCuentaBancaria
+  validarCuentaPayPal
 } from "@/lib/validations/account";
 
 export interface ResultadoOperacion<T = any> {
@@ -76,6 +75,7 @@ export async function crearCuentaBancaria(
         }
         
         validacionResultado = validarCuentaNacional({
+          tipoCuenta: 'nacional',
           nombreBanco: datos.nombreBanco,
           clabe: datos.clabe,
           nombreTitular: datos.nombreTitular
@@ -90,8 +90,8 @@ export async function crearCuentaBancaria(
             errores: ['Se requiere país, banco, número de cuenta y SWIFT']
           };
         }
-        
-validacionResultado = validarCuentaInternacional({
+        validacionResultado = validarCuentaInternacional({
+  tipoCuenta: 'internacional',
   nombreBanco: datos.nombreBanco,
   numeroCuenta: datos.numeroCuenta,
   swift: datos.swift,
@@ -110,6 +110,7 @@ validacionResultado = validarCuentaInternacional({
         }
         
         validacionResultado = validarCuentaPayPal({
+          tipoCuenta: 'paypal',
           emailPaypal: datos.emailPaypal,
           nombreTitular: datos.nombreTitular
         });
@@ -124,7 +125,11 @@ validacionResultado = validarCuentaInternacional({
     }
 
     if (!validacionResultado.exito) {
-      return validacionResultado;
+      return {
+        exito: validacionResultado.exito,
+        mensaje: validacionResultado.mensaje || 'Error en la validación',
+        errores: validacionResultado.errores
+      };
     }
 
     // 🔧 VERIFICAR SI ES LA PRIMERA CUENTA
@@ -402,6 +407,7 @@ export async function actualizarCuentaBancaria(
         }
         
         validacionResultado = validarCuentaNacional({
+          tipoCuenta: 'nacional',
           nombreBanco: datos.nombreBanco,
           clabe: datos.clabe,
           nombreTitular: datos.nombreTitular
@@ -418,6 +424,7 @@ export async function actualizarCuentaBancaria(
         }
         
         validacionResultado = validarCuentaInternacional({
+          tipoCuenta: 'internacional',
           nombreBanco: datos.nombreBanco,
           numeroCuenta: datos.numeroCuenta,
           swift: datos.swift,
@@ -436,6 +443,7 @@ export async function actualizarCuentaBancaria(
         }
         
         validacionResultado = validarCuentaPayPal({
+          tipoCuenta: 'paypal',
           emailPaypal: datos.emailPaypal,
           nombreTitular: datos.nombreTitular
         });
@@ -449,7 +457,11 @@ export async function actualizarCuentaBancaria(
     }
 
     if (!validacionResultado.exito) {
-      return validacionResultado;
+      return {
+        exito: validacionResultado.exito,
+        mensaje: validacionResultado.mensaje || 'Error en la validación',
+        errores: validacionResultado.errores
+      };
     }
 
     // 🔧 VERIFICAR CONSTRAINTS ÚNICOS SOLO SI LOS DATOS CAMBIARON

@@ -3,8 +3,8 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Search, X, CheckCircle, Clipboard, Loader, Users, ShieldCheck, ShieldOff, ChevronsRight, Filter, UserPlus } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Search, Loader, Users, ShieldCheck, ShieldOff, ChevronsRight, Filter, UserPlus } from 'lucide-react'
 import ArtistaQuickViewModal from '../components/ArtistaQuickViewModal' 
 
 // --- Interfaces ---
@@ -18,19 +18,7 @@ interface Artista {
     };
 }
 
-interface NewArtistInfo {
-    nombreCompleto: string;
-    email: string;
-    tempPassword?: string;
-}
-
 // --- Componentes de UI ---
-
-const getInitials = (name: string = ''): string => {
-    const names = name.split(' ');
-    if (names.length === 1) return names[0].charAt(0).toUpperCase();
-    return (names[0].charAt(0) + (names[names.length - 1].charAt(0) || '')).toUpperCase();
-};
 
 const ArtistaCard = ({ artista, onCardClick }: { artista: Artista, onCardClick: () => void }) => {
     const isActiva = artista.estadoCuenta === 'Activa';

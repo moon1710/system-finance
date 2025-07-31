@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
+
 import { Mail, KeyRound } from 'lucide-react'
 import background from './bgLogin.png'
 

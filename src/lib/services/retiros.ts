@@ -310,7 +310,7 @@ export async function obtenerSolicitudesPorAdmin(adminId: string): Promise<Resul
 export async function cambiarEstadoRetiro(
   retiroId: string,
   nuevoEstado: string,
-  adminId: string
+  _adminId: string
 ): Promise<ResultadoOperacion> {
   try {
     // Obtener retiro actual

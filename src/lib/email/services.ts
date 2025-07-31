@@ -1,5 +1,5 @@
 // /src/lib/email/services.ts
-import sgMail from '@/lib/sendgrid'
+
 import { 
   formatearInfoCuenta, 
   formatearCriterioAlerta, 
@@ -21,7 +21,8 @@ import {
   buildRecoveryLink,
   validateEmail,
   validateEmails,
-  emailLogger
+  emailLogger,
+  parseMonto
 } from './utils'
 import type { 
   BienvenidaEmailData,
@@ -51,7 +52,7 @@ export class BienvenidaEmailService {
 
     const emailData = {
       to: email,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject: 'Backstage Pagos::: ¡Bienvenido a nuestra plataforma!',
       html: getBienvenidaTemplate(email, password)
     }
@@ -72,7 +73,7 @@ export class ConfirmacionRetiroService {
 
     const emailData = {
       to: email,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject: 'Backstage Pagos::: Confirmación de solicitud de retiro',
       html: getConfirmacionRetiroTemplate(monto)
     }
@@ -106,8 +107,10 @@ export class AlertaAdminService {
 
     // Formatear información usando los helpers
     const infoCuenta = formatearInfoCuenta(cuenta)
-    const criterio = formatearCriterioAlerta(monto, cantidadRetiros || 0)
-    const fechaFormateada = formatearFechaEmail(fecha)
+    const montoNumerico = parseMonto(monto)
+    const criterio = formatearCriterioAlerta(montoNumerico, cantidadRetiros || 0)
+    const fechaDate = fecha instanceof Date ? fecha : new Date(fecha)
+    const fechaFormateada = formatearFechaEmail(fechaDate)
     const urlPanel = generarUrlPanelAdmin(solicitudId)
 
     // Preparar datos para el template
@@ -115,20 +118,23 @@ export class AlertaAdminService {
       solicitudId,
       nombreAdmin: 'Administrador',
       nombreArtista: artistaNombre,
-      monto: monto.toLocaleString('en-US'),
+      monto: typeof monto === 'number' ? monto.toLocaleString('en-US') : monto,
       fecha: fechaFormateada,
-      cuenta: cuenta,  // ← PASAR EL OBJETO COMPLETO
+      cuenta: infoCuenta,  // ← USAR INFORMACIÓN FORMATEADA
       cantidadRetiros: cantidadRetiros || 0,
+      criterioAlerta: criterio,  // ← USAR CRITERIO FORMATEADO
       urlPanelAdmin: urlPanel
     }
 
+    // SendGrid supports multiple recipients, but our sendEmail function expects a single string
+    // We'll send to each admin individually
+    // Enviar un solo correo a todos los administradores usando el campo "to" como array
     const emailData = {
       to: adminEmails,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject: `Backstage Pagos::: Nueva solicitud de retiro de ${artistaNombre}`,
-      html: getAlertaAdminTemplate(templateData)  // ← Ahora procesará los helpers internamente
+      html: getAlertaAdminTemplate(templateData)
     }
-
     await sendEmail(emailData)
     emailLogger.success('ALERTA_ADMIN', adminEmails.join(', '), { 
       artista: artistaNombre, 
@@ -136,8 +142,6 @@ export class AlertaAdminService {
       solicitudId,
       adminCount: adminEmails.length 
     })
-  }
-}
 
 /**
  * Servicio para actualizaciones de estado de retiro
@@ -158,16 +162,17 @@ export class ActualizacionEstadoService {
       throw new Error('Nombre completo es requerido')
     }
 
-    if (typeof monto !== 'number' || monto <= 0) {
+    const montoNumerico = parseMonto(monto)
+    if (montoNumerico <= 0) {
       throw new Error('Monto debe ser un número positivo')
     }
 
-    const montoFormateado = formatearMonto(monto)
-    const subject = getSubjectActualizacionEstado(estado, montoFormateado)
+    const montoFormateado = formatearMonto(montoNumerico)
+    const subject = getSubjectActualizacionEstado(estado)
     
     const emailData = {
       to: email,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject,
       html: getActualizacionEstadoTemplate(estado, nombreCompleto, montoFormateado, motivo)
     }
@@ -192,7 +197,7 @@ export class CambioPasswordService {
 
     const emailData = {
       to: email,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject: 'Backstage Pagos::: Confirmación de cambio de contraseña',
       html: getConfirmacionCambioPasswordTemplate()
     }
@@ -219,7 +224,7 @@ export class TokenRecuperacionService {
     
     const emailData = {
       to: email,
-      from: EMAIL_CONFIG.from,
+      from: EMAIL_CONFIG.from.email,
       subject: 'Backstage Pagos::: Recuperación de contraseña',
       html: getTokenRecuperacionTemplate(recoveryLink)
     }

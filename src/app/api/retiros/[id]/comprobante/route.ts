@@ -143,7 +143,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
   } catch (error) {
     console.error('Error al subir comprobante:', error)
-    const errorMessage = error instanceof Error ? error.message : 'Error desconocido'
     return NextResponse.json({ error: 'Error interno del servidor al subir el comprobante' }, { status: 500 })
   }
 }

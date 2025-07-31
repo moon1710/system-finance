@@ -396,7 +396,7 @@ export default function RetirosPage() {
             } else {
                 alert(data.error || 'Error al crear solicitud de retiro')
             }
-        } catch (error) {
+        } catch {
             alert('Error al crear solicitud de retiro')
         } finally {
             setSubmitLoading(false)
