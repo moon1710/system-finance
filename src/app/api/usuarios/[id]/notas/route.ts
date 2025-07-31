@@ -11,9 +11,10 @@ const createNotaSchema = z.object({
 // POST - Crear nota
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;  // ← AGREGAR ESTA LÍNEA AQUÍ
     const session = await getIronSession<SessionData>(request, NextResponse.next(), sessionOptions)
     
     if (!session.isLoggedIn || session.rol !== 'admin') {
@@ -28,8 +29,8 @@ export async function POST(
       where: {
         adminId_artistaId: {
           adminId: session.userId,
-          artistaId: params.id
-        }
+          artistaId: id       
+         }
       }
     })
     
@@ -45,7 +46,7 @@ export async function POST(
     
     const nuevaNota = await prisma.notaUsuario.create({
       data: {
-        usuarioId: params.id,
+        usuarioId: id,
         adminId: session.userId,
         nota
       },

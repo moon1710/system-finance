@@ -4,7 +4,7 @@ import { prisma } from '@/lib/db';
 import { getIronSession } from 'iron-session'
 import { sessionOptions, SessionData } from '@/lib/session'
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getIronSession<SessionData>(request, NextResponse.next(), sessionOptions)
     
@@ -15,7 +15,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       )
     }
     const { estado } = await request.json();
-    const usuarioId = params.id;
+    const { id: usuarioId } = await params;
 
     if (estado !== 'Activa' && estado !== 'Inactiva') {
       return NextResponse.json({ error: 'Estado no válido' }, { status: 400 });

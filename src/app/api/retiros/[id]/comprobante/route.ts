@@ -13,9 +13,9 @@ import { renderTemplate } from '@/lib/email/templateEngine'
 const prisma = new PrismaClient()
 
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 /**

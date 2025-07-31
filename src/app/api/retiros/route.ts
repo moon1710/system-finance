@@ -67,113 +67,7 @@ export async function GET(request: NextRequest) {
 }
 
 
-// 🔧 VERSIÓN ALTERNATIVA CON QUERY RAW SI PRISMA DA PROBLEMAS
-export async function GET_RAW_VERSION(request: NextRequest) {
-  try {
-    const session = await getIronSession<SessionData>(
-      request,
-      new NextResponse(),
-      sessionOptions
-    );
-
-    if (!session.isLoggedIn || !session.userId) {
-      return NextResponse.json(
-        { error: "Usuario no autenticado" },
-        { status: 401 }
-      );
-    }
-
-    if (session.rol !== "admin") {
-      return NextResponse.json(
-        { error: "Solo los administradores pueden ver todas las solicitudes" },
-        { status: 403 }
-      );
-    }
-
-    // Query RAW para asegurar que todos los campos lleguen
-    const retirosRaw = await prisma.$queryRaw`
-      SELECT 
-        r.id,
-        r.monto_solicitado as montoSolicitado,
-        r.estado,
-        r.fecha_solicitud as fechaSolicitud,
-        r.fecha_actualizacion as fechaActualizacion,
-        r.notas_admin as notasAdmin,
-        r.url_comprobante as urlComprobante,
-        r.requiere_revision as requiereRevision,
-        
-        -- Usuario
-        u.nombre_completo as usuarioNombre,
-        u.email as usuarioEmail,
-        
-        -- Cuenta Bancaria - TODOS LOS CAMPOS
-        cb.tipo_cuenta as tipoCuenta,
-        cb.nombre_banco as nombreBanco,
-        cb.nombre_titular as nombreTitular,
-        cb.clabe,
-        cb.numero_ruta as numeroRuta,
-        cb.numero_cuenta as numeroCuenta,
-        cb.swift,
-        cb.email_paypal as emailPaypal
-        
-      FROM retiros r
-      INNER JOIN usuarios u ON r.usuario_id = u.id
-      INNER JOIN cuentas_bancarias cb ON r.cuenta_bancaria_id = cb.id
-      ORDER BY r.fecha_solicitud DESC
-    `;
-
-    // Mapear resultado raw a formato esperado
-    const retirosFormateados = retirosRaw.map((r: any) => ({
-      id: r.id,
-      montoSolicitado: parseFloat(r.montoSolicitado),
-      estado: r.estado,
-      fechaSolicitud: r.fechaSolicitud,
-      fechaActualizacion: r.fechaActualizacion,
-      notasAdmin: r.notasAdmin,
-      urlComprobante: r.urlComprobante,
-      requiereRevision: Boolean(r.requiereRevision),
-      usuario: {
-        nombreCompleto: r.usuarioNombre,
-        email: r.usuarioEmail,
-      },
-      cuentaBancaria: {
-        tipoCuenta: r.tipoCuenta,
-        nombreBanco: r.nombreBanco,
-        nombreTitular: r.nombreTitular,
-        clabe: r.clabe,
-        numeroRuta: r.numeroRuta,
-        numeroCuenta: r.numeroCuenta,
-        swift: r.swift,
-        emailPaypal: r.emailPaypal,
-      },
-      alertas: []
-    }));
-
-    console.log('🔍 [RAW DEBUG] Primer retiro con todos los campos:', 
-      JSON.stringify(retirosFormateados[0], null, 2)
-    );
-
-    return NextResponse.json({
-      success: true,
-      retiros: retirosFormateados,
-      stats: {
-        total: retirosFormateados.length,
-        pendientes: retirosFormateados.filter((r) => r.estado === "Pendiente").length,
-        procesando: retirosFormateados.filter((r) => r.estado === "Procesando").length,
-        completados: retirosFormateados.filter((r) => r.estado === "Completado").length,
-        rechazados: retirosFormateados.filter((r) => r.estado === "Rechazado").length,
-        conAlertas: 0
-      },
-    });
-  } catch (error) {
-    console.error("❌ Error en GET RAW /api/admin/retiros:", error);
-    return NextResponse.json(
-      { error: "Error interno del servidor" },
-      { status: 500 }
-    );
-  }
-}
-/**
+/*
  * POST /api/retiros
  * Crear nueva solicitud de retiro
  */
@@ -252,9 +146,7 @@ try {
       numeroCuenta: true,
       clabe: true,
       emailPaypal: true,
-      nombreTitular: true,
-      numeroRuta: true,
-      swift: true
+      nombreTitular: true,swift: true
     }
   });
 
@@ -265,7 +157,7 @@ try {
 const obtenerUltimosDigitos = (cuenta: any): string => {
   switch (cuenta.tipoCuenta?.toLowerCase()) {
     case 'paypal':
-      return cuenta.email_paypal ? `...${cuenta.emailPaypal.slice(-8)}` : '****';  // ← Cambiar aquí
+      return cuenta.emailpaypal ? `...${cuenta.emailPaypal.slice(-8)}` : '****';  // ← Cambiar aquí
     
     case 'nacional':
       return cuenta.clabe ? cuenta.clabe.slice(-4) : '****';
@@ -325,9 +217,9 @@ const obtenerIdentificadorCuenta = (cuenta: any): string => {
     const datosAlertaAdmin = {
       ...datosEmail,
       nombreAdmin: 'Administrador',
-      criterioAlerta: resultado.alertas?.length > 0 ? 
-        resultado.alertas.map(a => a.mensaje).join(', ') : 
-        'Solicitud de retiro estándar',
+    criterioAlerta: (resultado.alertas?.length ?? 0) > 0 ?
+      resultado.alertas?.map((a: any) => a.mensaje).join(', ') :
+      'Solicitud de retiro estándar',
       urlPanelAdmin: `${process.env.NEXT_PUBLIC_BASE_URL}/admin/retiros`
     };
 
@@ -354,7 +246,7 @@ const obtenerIdentificadorCuenta = (cuenta: any): string => {
   }
 } catch (emailError) {
   console.error(`❌ [EMAIL ERROR] Error completo:`, emailError);
-  console.error(`❌ [EMAIL ERROR] Stack:`, emailError.stack);
+  console.error(`❌ [EMAIL ERROR] Stack:`, (emailError as Error).stack);
 }
 // --- Fin lógica de envío de emails ---
 
@@ -375,3 +267,4 @@ const obtenerIdentificadorCuenta = (cuenta: any): string => {
     );
   }
 }
+

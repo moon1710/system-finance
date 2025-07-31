@@ -35,7 +35,12 @@ const getInitials = (name: string = ''): string => {
     return (names[0].charAt(0) + (names[names.length - 1].charAt(0) || '')).toUpperCase();
 };
 
-const StatCard = ({ icon: Icon, title, value, color }) => (
+const StatCard = ({ icon: Icon, title, value, color }: {
+    icon: React.ComponentType<{ className?: string }>;
+    title: string;
+    value: string | number;
+    color: string;
+}) => (
     <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
         <div className="flex items-center gap-4">
             <div className={`p-3 rounded-lg ${color} bg-opacity-10`}>
@@ -62,7 +67,7 @@ const RetiroRow = ({ retiro }: { retiro: Retiro }) => {
     return (
         <tr className="hover:bg-slate-50 transition-colors">
             <td className="p-3 text-sm text-slate-700 font-mono text-xs">#{retiro.id.slice(0, 8)}</td>
-            <td className="p-3 text-sm text-slate-700 font-semibold">${retiro.montoSolicitado.toFixed(2)}</td>
+            <td className="p-3 text-sm text-slate-700 font-semibold">${Number(retiro.montoSolicitado).toFixed(2)}</td>
             <td className="p-3 text-sm text-slate-500">{new Date(retiro.fechaSolicitud).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
             <td className="p-3">
                 <span className={`inline-flex items-center gap-2 text-sm font-medium ${config.color}`}>

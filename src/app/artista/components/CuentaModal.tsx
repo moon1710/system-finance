@@ -438,7 +438,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                                 icon={<Home className="text-gray-400 w-5 h-5" />}
                                                 type="text"
                                                 value={formData.direccionBeneficiario?.direccion || ''}
-                                                onChange={(e) => updateDireccionBeneficiario('direccion', e.target.value)}
+                                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBeneficiario('direccion', e.target.value)}
                                                 placeholder="Calle, número, colonia"
                                             />
                                         </div>
@@ -448,7 +448,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<MapPin className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBeneficiario?.ciudad || ''}
-                                            onChange={(e) => updateDireccionBeneficiario('ciudad', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBeneficiario('ciudad', e.target.value)}
                                             placeholder="Ciudad"
                                         />
                                         <FormInput
@@ -457,7 +457,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<MapPin className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBeneficiario?.estado || ''}
-                                            onChange={(e) => updateDireccionBeneficiario('estado', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBeneficiario('estado', e.target.value)}
                                             placeholder="Estado o Provincia"
                                         />
                                         <FormInput
@@ -466,7 +466,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<Hash className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBeneficiario?.codigoPostal || ''}
-                                            onChange={(e) => updateDireccionBeneficiario('codigoPostal', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBeneficiario('codigoPostal', e.target.value)}
                                             placeholder="Código Postal"
                                         />
                                         <FormInput
@@ -475,7 +475,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<Globe className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBeneficiario?.pais || ''}
-                                            onChange={(e) => updateDireccionBeneficiario('pais', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBeneficiario('pais', e.target.value)}
                                             placeholder="País de residencia"
                                         />
                                     </div>
@@ -508,7 +508,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                                 icon={<Building className="text-gray-400 w-5 h-5" />}
                                                 type="text"
                                                 value={formData.direccionBanco?.direccion || ''}
-                                                onChange={(e) => updateDireccionBanco('direccion', e.target.value)}
+                                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBanco('direccion', e.target.value)}
                                                 placeholder="Dirección de la sucursal o sede principal"
                                             />
                                         </div>
@@ -518,7 +518,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<MapPin className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBanco?.ciudad || ''}
-                                            onChange={(e) => updateDireccionBanco('ciudad', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBanco('ciudad', e.target.value)}
                                             placeholder="Ciudad del banco"
                                         />
                                         <FormInput
@@ -527,7 +527,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<MapPin className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBanco?.estado || ''}
-                                            onChange={(e) => updateDireccionBanco('estado', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBanco('estado', e.target.value)}
                                             placeholder="Estado o provincia del banco"
                                         />
                                         <FormInput
@@ -536,7 +536,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<Hash className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBanco?.codigoPostal || ''}
-                                            onChange={(e) => updateDireccionBanco('codigoPostal', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBanco('codigoPostal', e.target.value)}
                                             placeholder="Código postal del banco"
                                         />
                                         <FormInput
@@ -545,7 +545,7 @@ const CuentaModal: React.FC<CuentaModalProps> = ({
                                             icon={<Globe className="text-gray-400 w-5 h-5" />}
                                             type="text"
                                             value={formData.direccionBanco?.pais || ''}
-                                            onChange={(e) => updateDireccionBanco('pais', e.target.value)}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDireccionBanco('pais', e.target.value)}
                                             placeholder="País donde está ubicado el banco"
                                         />
                                     </div>

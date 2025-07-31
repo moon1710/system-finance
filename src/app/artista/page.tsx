@@ -34,10 +34,10 @@ export default function ArtistDashboard() {
                     const retirosData = await retirosRes.json()
                     setRetiros(retirosData.retiros || [])
                     const total = retirosData.retiros?.length || 0
-                    const pendientes = retirosData.retiros?.filter(r => r.estado === 'Pendiente').length || 0
-                    const completados = retirosData.retiros?.filter(r => r.estado === 'Completado').length || 0
-                    const montoTotal = retirosData.retiros?.filter(r => r.estado === 'Completado')
-                        .reduce((sum, r) => sum + parseFloat(r.montoSolicitado), 0) || 0
+                    const pendientes = retirosData.retiros?.filter((r: any) => r.estado === 'Pendiente').length || 0
+                    const completados = retirosData.retiros?.filter((r: any) => r.estado === 'Completado').length || 0
+                    const montoTotal = retirosData.retiros?.filter((r: any) => r.estado === 'Completado')
+                        .reduce((sum: number, r: any) => sum + parseFloat(r.montoSolicitado), 0) || 0
                     setStats({ totalRetiros: total, pendientes, completados, montoTotal })
                 }
                 const cuentasRes = await fetch('/api/cuentas')
@@ -89,7 +89,7 @@ export default function ArtistDashboard() {
                     className="mb-8"
                 >
                     <h1 className="text-4xl font-bold text-[#082661] tracking-tight mb-1">
-                        ¡Hola, {user?.nombreCompleto?.split(' ')[0] || 'Artista'}!
+                        ¡Hola, {(user as any)?.nombreCompleto?.split(' ')[0] || 'Artista'}!
                     </h1>
                     <p className="text-[#7c777a] text-base">Gestiona tus retiros y cuentas bancarias</p>
                 </motion.div>
@@ -222,11 +222,11 @@ export default function ArtistDashboard() {
                             </div>
                             <div className="space-y-3">
                                 {retiros.slice(0, 3).map((retiro, index) => {
-                                    const statusConfig = getStatusConfig(retiro.estado)
+                                    const statusConfig = getStatusConfig((retiro as any).estado)
                                     const StatusIcon = statusConfig.icon
                                     return (
                                         <motion.div
-                                            key={retiro.id}
+                                            key={(retiro as any).id}
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: 0.07 * index }}
@@ -238,15 +238,15 @@ export default function ArtistDashboard() {
                                                 </div>
                                                 <div>
                                                     <p className="font-medium text-[#2b333c]">
-                                                        {formatCurrency(parseFloat(retiro.montoSolicitado))}
+                                                        {formatCurrency(parseFloat((retiro as any).montoSolicitado))}
                                                     </p>
                                                     <p className="text-sm text-[#7c777a]">
-                                                        {new Date(retiro.fechaSolicitud).toLocaleDateString('es-ES')}
+                                                        {new Date((retiro as any).fechaSolicitud).toLocaleDateString('es-ES')}
                                                     </p>
                                                 </div>
                                             </div>
                                             <span className={`px-3 py-1 rounded-full text-xs font-medium border ${statusConfig.color}`}>
-                                                {retiro.estado}
+                                                {(retiro as any).estado}
                                             </span>
                                         </motion.div>
                                     )
@@ -356,7 +356,7 @@ export default function ArtistDashboard() {
                                 <div className="space-y-3">
                                     {cuentas.slice(0, 2).map((cuenta, index) => (
                                         <motion.div
-                                            key={cuenta.id}
+                                            key={(cuenta as any).id}
                                             initial={{ opacity: 0, x: -10 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: 0.1 * index }}
@@ -366,10 +366,10 @@ export default function ArtistDashboard() {
                                                 <CreditCard size={18} className="text-[#6762b3]" />
                                             </div>
                                             <div className="flex-1">
-                                                <p className="font-medium text-[#2b333c] capitalize">{cuenta.tipoCuenta}</p>
-                                                <p className="text-sm text-[#7c777a]">{cuenta.nombreTitular}</p>
+                                                <p className="font-medium text-[#2b333c] capitalize">{(cuenta as any).tipoCuenta}</p>
+                                                <p className="text-sm text-[#7c777a]">{(cuenta as any).nombreTitular}</p>
                                             </div>
-                                            {cuenta.esPredeterminada && (
+                                            {(cuenta as any).esPredeterminada && (
                                                 <span className="px-2 py-1 bg-[#10cfbd]/10 text-[#10cfbd] text-xs rounded-full font-medium">
                                                     Principal
                                                 </span>
@@ -437,3 +437,7 @@ export default function ArtistDashboard() {
         </div>
     )
 }
+
+
+
+

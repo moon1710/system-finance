@@ -24,6 +24,8 @@ interface SidebarProps {
         email?: string;
     };
     onLogout: () => void;
+    isCollapsed?: boolean;
+    onToggle?: () => void;
 }
 
 interface MenuItemProps {

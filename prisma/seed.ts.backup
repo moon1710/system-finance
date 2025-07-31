@@ -1,0 +1,161 @@
+import { PrismaClient, Prisma } from '@prisma/client';
+import { faker } from '@faker-js/faker';
+import * as bcrypt from 'bcrypt';
+
+const prisma = new PrismaClient();
+
+async function main() {
+  console.log('🌱 Empezando el proceso de seeding...');
+
+  // --- 1. Limpieza de la base de datos ---
+  console.log('🧹 Limpiando datos existentes...');
+  await prisma.alerta.deleteMany();
+  await prisma.retiro.deleteMany();
+  await prisma.cuentaBancaria.deleteMany();
+  await prisma.usuario.deleteMany();
+
+  // --- 2. Creación de Usuarios ---
+  console.log('👤 Creando usuarios...');
+  const salt = await bcrypt.genSalt(10);
+  const adminPassword = await bcrypt.hash('Admin123!', salt);
+  const artistPassword = await bcrypt.hash('Artista123!', salt);
+
+  const admin = await prisma.usuario.create({
+    data: {
+      nombreCompleto: 'Administrador Principal',
+      email: 'admin@dominio.com',
+      passwordHash: adminPassword,
+      rol: 'admin',
+    },
+  });
+  
+  // CORRECCIÓN 1: Se reemplaza `createManyAndReturn` por un mapeo de promesas individuales.
+  const artistasData = [
+    {
+      nombreCompleto: 'Artista Uno (Con Retiro Normal)',
+      email: faker.internet.email(),
+      passwordHash: artistPassword,
+      rol: 'artista',
+    },
+    {
+      nombreCompleto: 'Artista Dos (Con Alerta de Monto Alto)',
+      email: faker.internet.email(),
+      passwordHash: artistPassword,
+      rol: 'artista',
+    },
+    {
+      nombreCompleto: 'Artista Tres (Con Alertas Múltiples)',
+      email: faker.internet.email(),
+      passwordHash: artistPassword,
+      rol: 'artista',
+    },
+  ];
+
+  const artistas = await Promise.all(
+    artistasData.map(data => prisma.usuario.create({ data }))
+  );
+
+  console.log(`✅ Creado 1 admin y ${artistas.length} artistas.`);
+
+  // --- 3. Creación de Cuentas Bancarias ---
+  console.log('🏦 Creando cuentas bancarias...');
+  for (const artista of artistas) {
+    await prisma.cuentaBancaria.createMany({
+      data: [
+        {
+          userId: artista.id,
+          tipoCuenta: 'nacional',
+          nombreBanco: 'BBVA México',
+          clabe: faker.finance.routingNumber().padEnd(18, '0'),
+          nombreTitular: artista.nombreCompleto,
+          esPredeterminada: true,
+        },
+        {
+          userId: artista.id,
+          tipoCuenta: 'internacional',
+          nombreBanco: 'Bank of America',
+          numeroRuta: faker.finance.routingNumber(),
+          numeroCuenta: faker.finance.accountNumber(),
+          swift: 'BOFAUS3N',
+          nombreTitular: artista.nombreCompleto,
+        },
+        {
+          userId: artista.id,
+          tipoCuenta: 'paypal',
+          emailPaypal: faker.internet.email(),
+          nombreTitular: artista.nombreCompleto,
+        },
+      ],
+    });
+  }
+  console.log('✅ Cuentas bancarias creadas para cada artista.');
+
+  // --- 4. Creación de Retiros y Alertas ---
+  console.log('💸 Creando retiros y alertas...');
+  const cuentasArtistas = await prisma.cuentaBancaria.findMany({
+    where: { esPredeterminada: true },
+  });
+
+  // Escenario 1: Retiro normal, sin alertas
+  await prisma.retiro.create({
+    data: {
+      usuarioId: artistas[0].id,
+      cuentaBancariaId: cuentasArtistas.find(c => c.userId === artistas[0].id)!.id,
+      montoSolicitado: new Prisma.Decimal('1250.50'),
+      estado: 'Pendiente',
+    },
+  });
+
+  // Escenario 2: Retiro con alerta de MONTO_ALTO
+  const retiroMontoAlto = await prisma.retiro.create({
+    data: {
+      usuarioId: artistas[1].id,
+      cuentaBancariaId: cuentasArtistas.find(c => c.userId === artistas[1].id)!.id,
+      montoSolicitado: new Prisma.Decimal('55000.00'),
+      estado: 'Pendiente',
+    },
+  });
+  await prisma.alerta.create({
+    data: {
+      retiroId: retiroMontoAlto.id,
+      tipo: 'MONTO_ALTO',
+      mensaje: 'Monto elevado detectado: $55000.00 USD. Supera el umbral de $50000.00 USD.',
+    },
+  });
+
+  // Escenario 3: Retiros múltiples en el mismo mes
+  for (let i = 0; i < 3; i++) {
+    // CORRECCIÓN 2: Se utiliza la nueva sintaxis de objeto para `faker.finance.amount`.
+    const monto = new Prisma.Decimal(faker.finance.amount({ min: 200, max: 1000, dec: 2 }));
+    const retiroMultiple = await prisma.retiro.create({
+      data: {
+        usuarioId: artistas[2].id,
+        cuentaBancariaId: cuentasArtistas.find(c => c.userId === artistas[2].id)!.id,
+        montoSolicitado: monto,
+        estado: 'Pendiente',
+        fechaSolicitud: new Date(),
+      },
+    });
+    if (i === 2) {
+      await prisma.alerta.create({
+        data: {
+          retiroId: retiroMultiple.id,
+          tipo: 'RETIROS_MULTIPLES',
+          mensaje: 'Múltiples retiros en el mes (3). Límite de 2 retiros/mes superado.',
+        },
+      });
+    }
+  }
+
+  console.log('✅ Retiros y alertas de escenario creados.');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+    console.log('🏁 Proceso de seeding finalizado.');
+  });

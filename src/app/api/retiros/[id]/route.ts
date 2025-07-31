@@ -6,9 +6,9 @@ import { sessionOptions, SessionData } from '@/lib/session'
 import { obtenerRetiroPorId } from '@/lib/services/retiros'
 
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 /**

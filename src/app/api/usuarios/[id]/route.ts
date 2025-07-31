@@ -10,13 +10,14 @@ const prisma = new PrismaClient()
 // GET - Obtener detalles de un artista
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // --- SOLUCIÓN DEFINITIVA ---
     // Se obtiene la sesión usando el store de cookies de Next.js.
     // Esto no interfiere con el objeto `request` ni con `params`.
-    const session = await getIronSession<SessionData>(cookies(), sessionOptions)
+    const session = await getIronSession<SessionData>(await cookies(), sessionOptions)
+
     
     if (!session.isLoggedIn || session.rol !== 'admin') {
       return NextResponse.json(
@@ -25,7 +26,7 @@ export async function GET(
       )
     }
     
-    const { id } = params;
+    const { id } = await params;
 
     // Obtener datos del artista y sus métricas
     const artista = await prisma.usuario.findUnique({
@@ -94,11 +95,11 @@ export async function GET(
 // PATCH - Actualizar usuario
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Aplicar la misma corrección aquí
-    const session = await getIronSession<SessionData>(cookies(), sessionOptions)
+    const session = await getIronSession<SessionData>(await cookies(), sessionOptions)
     
     if (!session.isLoggedIn || session.rol !== 'admin') {
       return NextResponse.json(
@@ -107,7 +108,7 @@ export async function PATCH(
       )
     }
     
-    const { id } = params;
+    const { id } = await params;
     const body = await request.json()
     
     const updateUserStatusSchema = z.object({

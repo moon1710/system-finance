@@ -73,7 +73,7 @@ export default function AdminDashboard() {
     }, [user])
 
     // Función para verificar si una fecha está en el mes actual
-    const isCurrentMonth = (dateString) => {
+    const isCurrentMonth = (dateString: string) => {
         const date = new Date(dateString)
         const now = new Date()
         return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear()
@@ -88,21 +88,21 @@ export default function AdminDashboard() {
                 const retiros = retirosData.retiros || []
 
                 // FILTRAR SOLO RETIROS DEL MES ACTUAL
-                const retirosDelMesActual = retiros.filter(retiro =>
+                const retirosDelMesActual = retiros.filter((retiro: any) =>
                     isCurrentMonth(retiro.fechaSolicitud)
                 )
 
                 // Calcular estadísticas solo del mes actual
-                const pendientes = retirosDelMesActual.filter(r => r.estado === 'Pendiente').length
-                const completados = retirosDelMesActual.filter(r => r.estado === 'Completado').length
+                const pendientes = retirosDelMesActual.filter((r: any) => r.estado === 'Pendiente').length
+                const completados = retirosDelMesActual.filter((r: any) => r.estado === 'Completado').length
                 const montoPendiente = retirosDelMesActual
-                    .filter(r => r.estado === 'Pendiente')
-                    .reduce((sum, r) => sum + parseFloat(r.montoSolicitado), 0)
+                    .filter((r: any) => r.estado === 'Pendiente')
+                    .reduce((total: number, r: any) => total + r.montoSolicitado, 0)
                 const montoCompletado = retirosDelMesActual
-                    .filter(r => r.estado === 'Completado')
-                    .reduce((sum, r) => sum + parseFloat(r.montoSolicitado), 0)
+                    .filter((r: any) => r.estado === 'Completado')
+                    .reduce((sum: number, r: any) => sum + Number(r.montoSolicitado), 0)
                 const alertas = retirosDelMesActual
-                    .filter(r => r.alertas && r.alertas.length > 0).length
+                    .filter((r: any) => r.alertas && r.alertas.length > 0).length
 
                 // Para usuarios, también puedes filtrar por fecha de creación si tienes ese campo
                 const usuariosRes = await fetch('/api/usuarios')
@@ -117,7 +117,7 @@ export default function AdminDashboard() {
                     // ).length
 
                     // O mantener el total general de artistas:
-                    totalArtistas = usuarios.filter(u => u.rol === 'artista').length
+                    totalArtistas = usuarios.filter((u: any) => u.rol === 'artista').length
                 }
 
                 setStats({
@@ -132,7 +132,7 @@ export default function AdminDashboard() {
 
                 // Actividad reciente del mes actual
                 const activities = [
-                    ...retirosDelMesActual.slice(0, 3).map(retiro => ({
+                    ...retirosDelMesActual.slice(0, 3).map((retiro: any) => ({
                         id: retiro.id,
                         tipo: 'retiro_solicitado',
                         mensaje: `Nuevo retiro de $${parseFloat(retiro.montoSolicitado).toLocaleString()}`,

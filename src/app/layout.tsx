@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Roboto_Mono } from "next/font/google"; // <--- CAMBIO AQUÍ
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const InterSans = Inter({
+  variable: "--font-Inter-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// CAMBIO AQUÍ: Usamos una fuente real en lugar de 'monospace'
+const InterMono = Roboto_Mono({
+  variable: "--font-Inter-mono",
   subsets: ["latin"],
 });
 
@@ -25,7 +26,8 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        // La lógica de las clases no necesita cambios
+        className={`${InterSans.variable} ${InterMono.variable} antialiased`}
       >
         {children}
       </body>

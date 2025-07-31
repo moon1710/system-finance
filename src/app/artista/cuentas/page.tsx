@@ -34,6 +34,7 @@ interface CuentaBancaria {
     nombreTitular: string
     esPredeterminada: boolean
     createdAt: string
+    pais?: string
     // ✅ === DIRECCIONES (TRANSFORMACIÓN CLAVE) ===
 }
 
@@ -52,7 +53,7 @@ const formatInfo = (c: CuentaBancaria) => {
 }
 
 // También necesitas agregar esta función helper si no la tienes:
-const formatTipoCuenta = (tipo) => {
+const formatTipoCuenta = (tipo: string) => {
     switch (tipo) {
         case 'nacional': return 'Nacional';
         case 'internacional': return 'Internacional';
@@ -85,7 +86,7 @@ const MobileAccountCard = ({ cuenta, onEdit, onDelete, onSetDefault }: MobileAcc
                 </div>
                 <div>
                     <p className="font-bold text-sm text-gray-800">{formatInfo(cuenta)}</p>
-                    <p className="text-xs text-gray-500 capitalize">{cuenta.tipoCuenta} {cuenta.pais ? `(${cuenta.pais})` : ''}</p>
+                    <p className="text-xs text-gray-500 capitalize">{cuenta.tipoCuenta} {(cuenta as any).pais ? `(${(cuenta as any).pais})` : ''}</p>
                 </div>
             </div>
             {cuenta.esPredeterminada && <Star className="w-5 h-5 text-yellow-500 fill-current" />}
@@ -180,28 +181,28 @@ export default function CuentasDashboardResponsive() {
 
             // Campos básicos
             clabe: cuenta.clabe || '',
-            tipoCuentaNacional: cuenta.tipoCuentaNacional || '',
+            tipoCuentaNacional: (cuenta as any).tipoCuentaNacional || '',
             numeroCuenta: cuenta.numeroCuenta || '',
             swift: cuenta.swift || '',
-            codigoABA: cuenta.codigoABA || '',
-            tipoCuentaInternacional: cuenta.tipoCuentaInternacional || '',
-            pais: cuenta.pais || '',
+            codigoABA: (cuenta as any).codigoABA || '',
+            tipoCuentaInternacional: (cuenta as any).tipoCuentaInternacional || '',
+            pais: (cuenta as any).pais || '',
             emailPaypal: cuenta.emailPaypal || '',
 
             // ✅ DIRECCIONES (LA PARTE QUE FALTABA)
             direccionBeneficiario: {
-                direccion: cuenta.direccionBeneficiario || '',
-                ciudad: cuenta.ciudadBeneficiario || '',
-                estado: cuenta.estadoBeneficiario || '',
-                codigoPostal: cuenta.codigoPostalBeneficiario || '',
-                pais: cuenta.paisBeneficiario || ''
+                direccion: (cuenta as any).direccionBeneficiario || '',
+                ciudad: (cuenta as any).ciudadBeneficiario || '',
+                estado: (cuenta as any).estadoBeneficiario || '',
+                codigoPostal: (cuenta as any).codigoPostalBeneficiario || '',
+                pais: (cuenta as any).paisBeneficiario || ''
             },
             direccionBanco: {
-                direccion: cuenta.direccionBanco || '',
-                ciudad: cuenta.ciudadBanco || '',
-                estado: cuenta.estadoBanco || '',
-                codigoPostal: cuenta.codigoPostalBanco || '',
-                pais: cuenta.paisBanco || ''
+                direccion: (cuenta as any).direccionBanco || '',
+                ciudad: (cuenta as any).ciudadBanco || '',
+                estado: (cuenta as any).estadoBanco || '',
+                codigoPostal: (cuenta as any).codigoPostalBanco || '',
+                pais: (cuenta as any).paisBanco || ''
             }
         };
 
@@ -419,7 +420,7 @@ export default function CuentasDashboardResponsive() {
                                                 <div>
                                                     <div className="text-sm font-medium text-gray-900">{formatInfo(cuenta)}</div>
                                                     <div className="text-sm text-gray-500">
-                                                        {formatTipoCuenta(cuenta.tipoCuenta)} {cuenta.pais ? `(${cuenta.pais})` : ''}
+                                                        {formatTipoCuenta(cuenta.tipoCuenta)} {(cuenta as any).pais ? `(${(cuenta as any).pais})` : ''}
                                                     </div>
                                                 </div>
                                             </div>
@@ -518,10 +519,12 @@ export default function CuentasDashboardResponsive() {
                 show={showModal}
                 onClose={() => setShowModal(false)}
                 onSubmit={handleSubmit}
-                formData={formData}
-                setFormData={setFormData}
+                formData={formData as any}
+                setFormData={setFormData as any}
                 isEditing={!!editingCuenta}
             />
         </div>
     );
 }
+
+

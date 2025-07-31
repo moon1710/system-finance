@@ -85,7 +85,7 @@ const formatMySQLDateTime = (dateString: string) => {
 };
 
 const getStatusConfig = (estado: string) => {
-    const configs = {
+    const configs: Record<string, { color: string; icon: any; label: string }> = {
         Pendiente: { color: 'bg-blue-50 text-blue-700 border-blue-200', icon: Clock, label: 'Pendiente' },
         Procesando: { color: 'bg-amber-50 text-amber-700 border-amber-200', icon: RefreshCw, label: 'Procesando' },
         Completado: { color: 'bg-green-50 text-green-700 border-green-200', icon: CheckCircle2, label: 'Completado' },

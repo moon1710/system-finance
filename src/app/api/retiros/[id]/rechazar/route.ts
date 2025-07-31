@@ -8,11 +8,10 @@ import { enviarActualizacionEstado } from '@/lib/email/emailService';
 import { prisma } from '@/lib/db';
 
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
-
 /**
  * PUT /api/retiros/[id]/rechazar
  * Rechazar una solicitud de retiro con motivo (solo admins)

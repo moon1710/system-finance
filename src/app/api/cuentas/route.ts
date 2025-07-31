@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
     let direccionBeneficiarioData = null;
     let direccionBancoData = null;
 
-    if (body.direccionBeneficiario && Object.values(body.direccionBeneficiario).some(v => v && v.trim())) {
+if (body.direccionBeneficiario && Object.values(body.direccionBeneficiario).some(v => v && typeof v === 'string' && v.trim())) {
       direccionBeneficiarioData = {
         direccion: body.direccionBeneficiario.direccion || '',
         ciudad: body.direccionBeneficiario.ciudad || '',
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
       };
     }
 
-    if (body.direccionBanco && Object.values(body.direccionBanco).some(v => v && v.trim())) {
+if (body.direccionBanco && Object.values(body.direccionBanco).some(v => v && typeof v === 'string' && v.trim())) {
       direccionBancoData = {
         direccion: body.direccionBanco.direccion || '',
         ciudad: body.direccionBanco.ciudad || '',

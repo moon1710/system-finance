@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Actualizar la sesión para reflejar que ya no requiere cambio de contraseña
-    session.requiereCambioPassword = false; // Asumiendo que `SessionData` tiene esta propiedad
+    (session as any).requiereCambioPassword = false; // Asumiendo que `SessionData` tiene esta propiedad
     // Asegurarte de que la sesión tenga los datos actualizados si se usan en el frontend
     session.email = usuario.email;
     session.rol = usuario.rol as 'admin' | 'artista';

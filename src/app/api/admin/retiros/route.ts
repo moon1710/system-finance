@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
         if (alertas.length === 0) {
           const alertasSimuladas = []
           
-          if (retiro.montoSolicitado >= 50000) {
+          if (Number(retiro.montoSolicitado) >= 50000) {
             alertasSimuladas.push({
               id: `sim-monto-${retiro.id}`,
               tipo: 'MONTO_ALTO',
@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
             })
           }
 
-          if (retiro.requiereRevision) {
+          if ((retiro as any).requiereRevision) {
             alertasSimuladas.push({
               id: `sim-revision-${retiro.id}`,
               tipo: 'REVISION_ESPECIAL', 
@@ -110,7 +110,8 @@ export async function GET(request: NextRequest) {
             })
           }
 
-          alertas = alertasSimuladas
+          alertas = alertas = alertasSimuladas as any
+
         }
 
         return {
@@ -126,7 +127,7 @@ export async function GET(request: NextRequest) {
           tipoCuenta: retiros[0].cuentaBancaria.tipoCuenta,
           nombreBanco: retiros[0].cuentaBancaria.nombreBanco,
           clabe: retiros[0].cuentaBancaria.clabe,
-          numeroRuta: retiros[0].cuentaBancaria.numeroRuta,
+          numeroRuta: (retiros[0].cuentaBancaria as any).numeroRuta,
           numeroCuenta: retiros[0].cuentaBancaria.numeroCuenta,
           swift: retiros[0].cuentaBancaria.swift,
           emailPaypal: retiros[0].cuentaBancaria.emailPaypal,
@@ -145,7 +146,7 @@ export async function GET(request: NextRequest) {
           completados: retirosConAlertas.filter(r => r.estado === 'Completado').length,
           rechazados: retirosConAlertas.filter(r => r.estado === 'Rechazado').length,
           conAlertas: retirosConAlertas.filter(r => r.alertas.length > 0).length,
-          requierenRevision: retirosConAlertas.filter(r => r.requiereRevision).length,
+          requierenRevision: retirosConAlertas.filter(r => (r as any).requiereRevision).length,
         }
       })
     } else {
@@ -167,7 +168,7 @@ export async function GET(request: NextRequest) {
           tipoCuenta: retiros[0].cuentaBancaria.tipoCuenta,
           nombreBanco: retiros[0].cuentaBancaria.nombreBanco,
           clabe: retiros[0].cuentaBancaria.clabe,
-          numeroRuta: retiros[0].cuentaBancaria.numeroRuta,
+          numeroRuta: (retiros[0].cuentaBancaria as any).numeroRuta,
           numeroCuenta: retiros[0].cuentaBancaria.numeroCuenta,
           swift: retiros[0].cuentaBancaria.swift,
           emailPaypal: retiros[0].cuentaBancaria.emailPaypal,
@@ -210,7 +211,7 @@ export async function POST(request: NextRequest) {
     const cuentaBancaria = await prisma.cuentaBancaria.findFirst({
       where: {
         id: cuentaBancariaId,
-        usuarioId: session.userId
+        userId: session.userId
       }
     })
     
@@ -302,7 +303,7 @@ export async function POST(request: NextRequest) {
         id: nuevoRetiro.id,
         monto: nuevoRetiro.montoSolicitado,
         estado: nuevoRetiro.estado,
-        requiereRevision: nuevoRetiro.requiereRevision,
+        requiereRevision: (nuevoRetiro as any).requiereRevision,
         alertas: alertas.map(a => ({
           tipo: a.tipo,
           mensaje: a.mensaje,

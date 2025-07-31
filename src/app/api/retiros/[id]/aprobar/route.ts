@@ -6,10 +6,11 @@ import { enviarActualizacionEstado } from '@/lib/email/emailService';
 import { prisma } from '@/lib/db';
 import { Decimal } from '@prisma/client/runtime/library';
 
+// ✅ CAMBIO: Promise en el interface
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
@@ -19,7 +20,8 @@ interface RouteParams {
 export async function PUT(request: NextRequest, { params }: RouteParams) {
   const response = new NextResponse();
   try {
-    const { id } = params;
+    // ✅ CAMBIO: await params
+    const { id } = await params;
 
     // Verificar autenticación
     const session = await getIronSession<SessionData>(request, response, sessionOptions);

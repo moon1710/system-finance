@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, User, Mail, Shield, ArrowLeft, Users } from 'lucide-react'
-import confetti from 'canvas-confetti'
 import Link from 'next/link'
 
 export default function CreateUserPage() {
+    const confetti = require('canvas-confetti')
     const [user, setUser] = useState(null)
     const [nombreCompleto, setNombreCompleto] = useState('')
     const [email, setEmail] = useState('')
@@ -58,7 +58,7 @@ export default function CreateUserPage() {
         return () => clearInterval(interval)
     }
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setLoading(true)
         setMessage('')
@@ -95,7 +95,7 @@ export default function CreateUserPage() {
             }, 3500)
 
         } catch (err) {
-            setMessage(err.message || 'Error desconocido.')
+            setMessage((err as Error).message || 'Error desconocido.')
             setIsError(true)
         } finally {
             setLoading(false)

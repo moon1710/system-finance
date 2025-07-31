@@ -6,14 +6,15 @@ import prisma from '@/lib/prisma';
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  context: any
 ) {
-  const session = await getIronSession<SessionData>(cookies(), sessionOptions);
+  const { id } = context.params
+
+const session = await getIronSession<SessionData>(await cookies(), sessionOptions);
   if (!session.isLoggedIn || session.rol !== 'admin') {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
-  const { id } = params;
   if (!id) {
     return NextResponse.json({ error: 'ID de usuario no proporcionado' }, { status: 400 });
   }

@@ -166,7 +166,7 @@ export default function ArtistaQuickViewModal({ artistaId, onClose, onUpdate }: 
                                                 {artista.retiros.length > 0 ? artista.retiros.map(retiro => (
                                                     <div key={retiro.id} className="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200">
                                                         <div>
-                                                            <p className="font-semibold text-slate-800 text-sm flex items-center gap-2"><Banknote className="w-4 h-4 text-green-500" />${parseFloat(retiro.montoSolicitado).toFixed(2)}</p>
+                                                            <p className="font-semibold text-slate-800 text-sm flex items-center gap-2"><Banknote className="w-4 h-4 text-green-500" />${Number(retiro.montoSolicitado).toFixed(2)}</p>
                                                             <p className="text-xs text-slate-500 mt-1">{new Date(retiro.fechaSolicitud).toLocaleDateString('es-ES', { day: '2-digit', month: 'long' })}</p>
                                                         </div>
                                                         <span className={`text-xs font-medium px-2 py-1 rounded-full ${retiro.estado === 'Completado' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>{retiro.estado}</span>

@@ -5,21 +5,27 @@ import { getIronSession } from 'iron-session'
 import { sessionOptions, SessionData } from '@/lib/session'
 import { establecerCuentaPredeterminada } from '@/lib/services/account'
 
+// ✅ CAMBIO: RouteParams ahora usa Promise
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 /**
  * PUT /api/cuentas/[id]/predeterminada
  * Establecer cuenta como predeterminada
  */
-export async function PUT(request: NextRequest, { params }: RouteParams) {
+export async function PUT(request: NextRequest, context: RouteParams) {
+  // ✅ CAMBIO: await params
+  const { id } = await context.params
+
   try {
-    const { id } = await params
-    
-    const session = await getIronSession<SessionData>(request, new NextResponse(), sessionOptions)
+    const session = await getIronSession<SessionData>(
+      request,
+      new NextResponse(),
+      sessionOptions
+    )
 
     if (!session.isLoggedIn || !session.userId) {
       return NextResponse.json(
@@ -27,16 +33,13 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
         { status: 401 }
       )
     }
-    
+
     const userId = session.userId
+
     if (session.rol !== 'artista') {
-      return NextResponse.json({ error: 'Acceso denegado' }, { status: 403 })
-    }
-    
-    if (!userId) {
       return NextResponse.json(
-        { error: 'Usuario no autenticado' },
-        { status: 401 }
+        { error: 'Acceso denegado' },
+        { status: 403 }
       )
     }
 
@@ -47,7 +50,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    // Establecer como predeterminada
     const resultado = await establecerCuentaPredeterminada(userId, id)
 
     if (!resultado.exito) {
@@ -62,7 +64,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       mensaje: resultado.mensaje,
       cuenta: resultado.data
     })
-
   } catch (error) {
     console.error('Error en PUT /api/cuentas/[id]/predeterminada:', error)
     return NextResponse.json(

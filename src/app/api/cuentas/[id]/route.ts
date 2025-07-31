@@ -164,10 +164,10 @@ export async function PUT(
  */
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id:string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const session = await getIronSession<SessionData>(request, new NextResponse(), sessionOptions);
 
     if (!session.isLoggedIn || !session.userId) {
@@ -224,9 +224,11 @@ export async function DELETE(
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;  // ← AGREGAR ESTA LÍNEA
+    
     const session = await getIronSession<SessionData>(request, new NextResponse(), sessionOptions)
 
     if (!session.isLoggedIn || !session.userId) {
