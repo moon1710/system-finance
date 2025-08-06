@@ -6,8 +6,8 @@ export {
   ConfirmacionRetiroService,
   AlertaAdminService,
   ActualizacionEstadoService,
-  CambioPasswordService,
-  TokenRecuperacionService
+  //CambioPasswordService,
+  //TokenRecuperacionService
 } from './services'
 
 // Exportar tipos
@@ -39,8 +39,8 @@ import {
   ConfirmacionRetiroService,
   AlertaAdminService,
   ActualizacionEstadoService,
-  CambioPasswordService,
-  TokenRecuperacionService
+  //CambioPasswordService,
+  //TokenRecuperacionService
 } from './services'
 
 /**
@@ -100,16 +100,20 @@ export async function enviarActualizacionEstado(
   })
 }
 
+/*
+ * FUNCIONES COMENTADAS HASTA QUE LOS SERVICIOS ESTÉN LISTOS
+ */
+
 /**
  * @deprecated Usar CambioPasswordService.enviar() en su lugar
  */
-export async function enviarConfirmacionCambioPassword(email: string): Promise<void> {
-  return CambioPasswordService.enviar(email)
-}
+// export async function enviarConfirmacionCambioPassword(email: string): Promise<void> {
+//   return CambioPasswordService.enviar(email)
+// }
 
 /**
  * @deprecated Usar TokenRecuperacionService.enviar() en su lugar
  */
-export async function enviarTokenRecuperacion(email: string, token: string): Promise<void> {
-  return TokenRecuperacionService.enviar({ email, token })
-}
+// export async function enviarTokenRecuperacion(email: string, token: string): Promise<void> {
+//   return TokenRecuperacionService.enviar({ email, token })
+// }

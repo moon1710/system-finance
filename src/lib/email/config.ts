@@ -7,7 +7,7 @@ export const EMAIL_CONFIG = {
   sendgrid: {
     apiKey: process.env.SENDGRID_API_KEY || '',
     from: process.env.EMAIL_FROM || 'noreply@example.com',
-    fromName: process.env.EMAIL_FROM_NAME || 'System Finance'
+    fromName: process.env.EMAIL_FROM_NAME || 'Backstage Música'
   },
   
   // SMTP configuration (for nodemailer)

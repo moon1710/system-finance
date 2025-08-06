@@ -54,6 +54,14 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         
+        .header.aprobado {
+            background: linear-gradient(135deg, #10cfbd 0%, #48b0f7 100%);
+        }
+        
+        .header.rechazado {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
         .header::before {
             content: '';
             position: absolute;
@@ -379,6 +387,10 @@
             margin: 30px 0;
         }
         
+        .hidden {
+            display: none;
+        }
+        
         @media (max-width: 640px) {
             body {
                 padding: 10px;
@@ -408,7 +420,7 @@
 </head>
 <body>
     <div class="email-container">
-        <div class="header {{estado}}">
+        <div class="header {ESTADO_CLASS}">
             <div class="logo">Backstage Música</div>
             <div class="status-badge">
                 <span class="status-text">Actualización</span>
@@ -419,17 +431,17 @@
         
         <div class="content">
             <p class="greeting">
-                <strong>Hola {{nombreCompleto}},</strong><br><br>
+                <strong>Hola {NOMBRE_COMPLETO},</strong><br><br>
                 Te escribimos para informarte sobre una actualización importante en tu solicitud de retiro.
             </p>
             
-            <div class="update-card {{estado}}">
-                <span class="update-icon">{{#if (eq estado 'Aprobado')}}✅{{else}}❌{{/if}}</span>
-                <div class="update-title {{estado}}">
-                    {{#if (eq estado 'Aprobado')}}¡Tu Retiro ha sido Aprobado!{{else}}Retiro Rechazado{{/if}}
+            <div class="update-card {ESTADO_CLASS}">
+                <span class="update-icon">{ICONO_ESTADO}</span>
+                <div class="update-title {ESTADO_CLASS}">
+                    {TITULO_ESTADO}
                 </div>
-                <div class="update-description {{estado}}">
-                    {{#if (eq estado 'Aprobado')}}Tu solicitud está ahora en proceso de transferencia{{else}}Tu solicitud no pudo ser procesada en este momento{{/if}}
+                <div class="update-description {ESTADO_CLASS}">
+                    {DESCRIPCION_ESTADO}
                 </div>
             </div>
             
@@ -437,38 +449,32 @@
                 <h3 class="details-title">Detalles de tu Solicitud</h3>
                 <div class="detail-item">
                     <span class="detail-label">Estado</span>
-                    <span class="detail-value">{{estado}}</span>
+                    <span class="detail-value">{ESTADO}</span>
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Monto</span>
-                    <span class="detail-value monto">{{montoFormateado}}</span>
+                    <span class="detail-value monto">{MONTO_FORMATEADO}</span>
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Fecha de Actualización</span>
-                    <span class="detail-value">{{fechaActualizacion}}</span>
+                    <span class="detail-value">{FECHA_ACTUALIZACION}</span>
                 </div>
             </div>
             
-            {{#if motivo}}
-            <div class="reason-card">
+            <div class="reason-card {MOTIVO_VISIBILITY}">
                 <div class="reason-title">Motivo</div>
-                <div class="reason-text">{{motivo}}</div>
+                <div class="reason-text">{MOTIVO}</div>
             </div>
-            {{/if}}
             
             <div class="next-steps-card">
                 <div class="next-steps-title">¿Qué sigue ahora?</div>
                 <div class="next-steps-text">
-                    {{#if (eq estado 'Aprobado')}}
-                    Tu retiro está siendo procesado por nuestro equipo financiero. Recibirás otra notificación cuando el pago haya sido completado. Esto generalmente toma de 3 a 5 días hábiles.
-                    {{else}}
-                    Puedes crear una nueva solicitud de retiro corrigiendo los aspectos mencionados en el motivo. Si tienes dudas, nuestro equipo de soporte está disponible para ayudarte.
-                    {{/if}}
+                    {PASOS_SIGUIENTES}
                 </div>
             </div>
             
             <div style="text-align: center;">
-                <a href="{{urlPanelArtista}}" class="cta-button">Ver Mi Panel</a>
+                <a style="color: #fff;" href="{URL_PANEL_ARTISTA}" class="cta-button">Ver Mi Panel</a>
             </div>
             
             <div class="divider"></div>

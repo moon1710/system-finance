@@ -35,14 +35,32 @@ export function buildRecoveryLink(token: string): string {
 
 /**
  * Función base para enviar emails
+ * Ahora acepta tanto string como array de strings para 'to'
  */
 export async function sendEmail(emailData: BaseEmailData): Promise<void> {
   try {
+    // SendGrid acepta tanto string como array para 'to'
     await sgMail.send(emailData)
-    console.log(`✅ Email enviado exitosamente a: ${emailData.to}`)
-  } catch (error: any) {
-    const errorMessage = error.response?.body || error.message || error
-    console.error(`❌ Error al enviar email a ${emailData.to}:`, errorMessage)
+    
+    // Manejar el log para ambos casos
+    const recipients = Array.isArray(emailData.to) ? emailData.to.join(', ') : emailData.to
+    console.log(`✅ Email enviado exitosamente a: ${recipients}`)
+  } catch (error: unknown) {
+    const recipients = Array.isArray(emailData.to) ? emailData.to.join(', ') : emailData.to
+    
+    // Mejorar el manejo de errores
+    let errorMessage: string
+    if (error && typeof error === 'object' && 'response' in error) {
+      const sgError = error as { response?: { body?: unknown }; message?: string }
+      const bodyMessage = sgError.response?.body ? String(sgError.response.body) : null
+      errorMessage = bodyMessage || sgError.message || 'Error desconocido'
+    } else if (error instanceof Error) {
+      errorMessage = error.message
+    } else {
+      errorMessage = String(error)
+    }
+    
+    console.error(`❌ Error al enviar email a ${recipients}:`, errorMessage)
     throw new Error(`Fallo al enviar email: ${errorMessage}`)
   }
 }
@@ -66,11 +84,11 @@ export function validateEmails(emails: string[]): boolean {
  * Logger para operaciones de email
  */
 export const emailLogger = {
-  success: (operation: string, email: string, details?: any) => {
+  success: (operation: string, email: string, details?: unknown) => {
     console.log(`✅ [EMAIL SUCCESS] ${operation} - ${email}`, details ? JSON.stringify(details) : '')
   },
   
-  error: (operation: string, email: string, error: any) => {
+  error: (operation: string, email: string, error: unknown) => {
     console.error(`❌ [EMAIL ERROR] ${operation} - ${email}:`, error)
   },
   
@@ -81,4 +99,24 @@ export const emailLogger = {
   info: (operation: string, message: string) => {
     console.info(`ℹ️ [EMAIL INFO] ${operation}: ${message}`)
   }
+}
+
+export function parseMonto(monto: string | number): number {
+  if (typeof monto === 'number') {
+    return monto
+  }
+  
+  // Si es string, limpiar y convertir
+  const cleanMonto = monto
+    .toString()
+    .replace(/[^\d.-]/g, '') // Remover todo excepto dígitos, puntos y guiones
+    .replace(/,/g, '') // Remover comas
+  
+  const parsed = parseFloat(cleanMonto)
+  
+  if (isNaN(parsed)) {
+    throw new Error(`Monto inválido: ${monto}`)
+  }
+  
+  return parsed
 }

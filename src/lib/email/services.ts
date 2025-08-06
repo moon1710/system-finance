@@ -142,6 +142,8 @@ export class AlertaAdminService {
       solicitudId,
       adminCount: adminEmails.length 
     })
+  }
+} // ← ADDED MISSING CLOSING BRACE
 
 /**
  * Servicio para actualizaciones de estado de retiro

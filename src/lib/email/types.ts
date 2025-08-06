@@ -10,7 +10,7 @@ export type EstadoRetiro = 'Aprobado' | 'Completado' | 'Rechazado'
  * Interfaz base para todos los emails
  */
 export interface BaseEmailData {
-  to: string
+  to: string | string[]  // ← PERMITIR TANTO STRING COMO ARRAY
   from: string
   subject: string
   html: string
