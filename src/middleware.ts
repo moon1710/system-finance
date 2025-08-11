@@ -8,7 +8,7 @@ import { isIpBlocked } from './lib/rate-limit'
 const SECURITY_CONFIG = {
   sessionTimeout: 60 * 60 * 1000, // 1 hora
   ipWhitelist: process.env.IP_WHITELIST?.split(',') || [],
-  allowedOrigins: [process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'],
+  allowedOrigins: [process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000' || 'http://192.168.7.58:3000'],
 }
 
 // Headers de seguridad básicos
@@ -30,7 +30,8 @@ const PUBLIC_ROUTES = [
   '/cambiar-password-inicial',
   '/api/auth/login',
   '/api/auth/forgot-password',
-  '/api/setup', // temporal para desarrollo
+  '/api/setup', 
+  '/terminos',
 ]
 
 // 🔧 RUTAS ESPECIALES

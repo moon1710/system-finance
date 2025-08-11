@@ -1,5 +1,8 @@
 import Link from "next/link"
-import background from './bg.png'; // <-- Esto se queda igual
+import NextImage from 'next/image'
+import background from './imgs/9.png';
+import backgroundCTA from './imgs/7.png'; 
+import logos from './imgs/logos-asociados.png';
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Shield, TrendingUp, CreditCard, Settings, Play, CheckCircle } from "lucide-react"
@@ -10,26 +13,45 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {/* Fondo */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed" // <-- CAMBIO AQUÍ
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed"
           style={{
             backgroundImage: `url(${background.src})`,
           }}
         />
+
+        {/* Contenido */}
         <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
-          <p className="text-sm text-gray-600 mb-8 font-medium">Backstage Música</p>
-          <h1 className="text-5xl text-transform: uppercase md:text-7xl font-bold text-black mb-6 leading-tight">
+          <p className="text-sm text-gray-800 mb-8 font-medium">Backstage Música</p>
+
+          <h1 className="text-5xl md:text-7xl font-bold text-black mb-6 leading-tight">
             El control de tus pagos simplificado.
           </h1>
-          <p className="text-lg text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed">
+
+          <p className="text-lg text-gray-900 mb-8 max-w-2xl mx-auto leading-relaxed">
             La plataforma exclusiva para artistas donde gestionas tus finanzas y retiras tus ganancias con total
             transparencia y seguridad.
           </p>
+
+          {/* Botón */}
           <Link href="/login">
-            <Button className="bg-black hover:bg-gray-900 text-white px-10 py-10 rounded-full text-xl font-medium transition-all duration-300 hover:scale-105">
+            <Button className="bg-black hover:bg-gray-900 text-white px-10 py-8 rounded-full text-xl font-medium transition-all duration-300 hover:scale-105">
               Acceder a mi Cuenta
             </Button>
           </Link>
+
+          {/* Imagen de logos - solo en pantallas medianas o grandes */}
+          <div className="mt-8 hidden sm:block">
+            <NextImage
+              src={logos}
+              alt="Logos"
+              width={1737}
+              height={59}
+              className="mx-auto w-full max-w-[820px] h-auto"
+              priority
+            />
+          </div>
         </div>
       </section>
 
@@ -124,9 +146,18 @@ export default function LandingPage() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-black">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-white mb-8">¿Listo para tomar el control de tus finanzas?</h2>
+      <section
+        className="relative py-20 px-6 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${backgroundCTA.src})` }}
+      >
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-blue-900/50" />
+
+        {/* Contenido */}
+        <div className="relative max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold text-white mb-8">
+            ¿Listo para tomar el control de tus finanzas?
+          </h2>
           <Link href="/login">
             <Button className="bg-white hover:bg-gray-100 text-black px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 hover:scale-105">
               Iniciar Sesión Ahora
@@ -134,6 +165,7 @@ export default function LandingPage() {
           </Link>
         </div>
       </section>
+
 
       {/* Footer */}
       <footer className="bg-black text-white py-16 px-6">
@@ -160,16 +192,6 @@ export default function LandingPage() {
             </div>
 
             <div>
-              <h4 className="text-lg font-semibold mb-4">Plataforma</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li className="hover:text-white transition-colors cursor-pointer">Dashboard</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Retiros</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Historial</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Configuración</li>
-              </ul>
-            </div>
-
-            <div>
               <h4 className="text-lg font-semibold mb-4">Soporte</h4>
               <ul className="space-y-2 text-gray-400">
                 <li className="hover:text-white transition-colors cursor-pointer">Centro de Ayuda</li>
@@ -185,9 +207,9 @@ export default function LandingPage() {
               © 2024 Backstage Música. Todos los derechos reservados.
             </p>
             <div className="flex space-x-6 text-sm text-gray-400">
-              <span className="hover:text-white transition-colors cursor-pointer">Términos de Servicio</span>
-              <span className="hover:text-white transition-colors cursor-pointer">Política de Privacidad</span>
-              <span className="hover:text-white transition-colors cursor-pointer">Cookies</span>
+              <Link href="/terminos"><span className="hover:text-white transition-colors cursor-pointer">Términos de Servicio</span></Link>
+              <Link href="/politica"><span className="hover:text-white transition-colors cursor-pointer">Política de Privacidad</span></Link>
+              <Link href="/terminos"><span className="hover:text-white transition-colors cursor-pointer">Cookies</span></Link>
             </div>
           </div>
         </div>
