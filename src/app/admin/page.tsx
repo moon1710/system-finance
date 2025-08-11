@@ -97,7 +97,7 @@ export default function AdminDashboard() {
                 const completados = retirosDelMesActual.filter((r: any) => r.estado === 'Completado').length
                 const montoPendiente = retirosDelMesActual
                     .filter((r: any) => r.estado === 'Pendiente')
-                    .reduce((total: number, r: any) => total + r.montoSolicitado, 0)
+                    .reduce((total: number, r: any) => total + Number(r.montoSolicitado), 0)
                 const montoCompletado = retirosDelMesActual
                     .filter((r: any) => r.estado === 'Completado')
                     .reduce((sum: number, r: any) => sum + Number(r.montoSolicitado), 0)
@@ -163,8 +163,15 @@ export default function AdminDashboard() {
         router.push('/login')
     }
 
-    const formatCurrency = (amount: number) =>
-        `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    const formatCurrency = (amount: number | string) => {
+        const n = typeof amount === 'string' ? Number(amount) : amount
+        return new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(isNaN(n) ? 0 : n)
+    }
 
     if (loadingAuth || !user) {
         return (
